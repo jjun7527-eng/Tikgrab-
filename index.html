@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unduh Video TikTok Tanpa Watermark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF2F7;--ink:#14213D;--muted:#5B6783;--card:#fff;--accent:#2F5BFF;--accent-ink:#fff;--hl:#FFD60A;--line:#D5DCE8;--err:#C62828;--ok:#1B8A4B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1424;--ink:#EEF2F7;--muted:#9AA6C2;--card:#171F36;--line:#2A3552;--accent:#6C8BFF;--accent-ink:#0E1424;--err:#FF8A80;--ok:#5FD38D}}
+:root[data-theme="dark"]{--bg:#0E1424;--ink:#EEF2F7;--muted:#9AA6C2;--card:#171F36;--line:#2A3552;--accent:#6C8BFF;--accent-ink:#0E1424;--err:#FF8A80;--ok:#5FD38D}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh;padding:20px 16px 56px}
+main{max-width:720px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,8vw,3.6rem);line-height:1;font-weight:800;letter-spacing:-.03em;margin:28px 0 12px}
+h1 span{background:var(--hl);color:#14213D;padding:0 .15em;border-radius:6px}
+.sub{color:var(--muted);margin:0 0 24px;max-width:46ch}
+.box{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px;box-shadow:6px 6px 0 var(--ink)}
+.tabs{display:flex;gap:6px;margin-bottom:14px;border-bottom:2px solid var(--line);padding-bottom:10px;overflow-x:auto}
+.tabs button{background:transparent;color:var(--muted);border:1.5px solid transparent}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.pane{display:none}.pane.on{display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input,textarea{flex:1;min-width:0;font:inherit;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:var(--accent-ink)}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+button.sm{padding:6px 10px;font-size:.85rem}
+button:disabled{opacity:.6;cursor:wait}
+.msg{margin:12px 2px 0;font-size:.95rem;color:var(--muted);min-height:1.4em}
+.msg.err{color:var(--err)}
+.res{margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.vc{border:1.5px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.meta{display:flex;gap:12px;align-items:flex-start}
+.cover{width:84px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:var(--line);flex:none}
+.title{font-weight:600;margin:0 0 4px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.by,.small{color:var(--muted);font-size:.88rem;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stats div{background:var(--bg);border-radius:10px;padding:6px 8px;text-align:center;font-weight:800;line-height:1.2}
+.stats small{display:block;font-weight:400;color:var(--muted)}
+video{width:100%;max-height:380px;border-radius:10px;background:#000}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.grid button{padding:0;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;overflow:hidden;position:relative;aspect-ratio:3/4}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid b{position:absolute;left:4px;bottom:4px;background:var(--hl);color:#14213D;border-radius:6px;padding:0 6px;font-size:.78rem}
+.brow{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.9rem;overflow-wrap:anywhere}
+.st{font-weight:600;white-space:nowrap}.st.ok{color:var(--ok)}.st.er{color:var(--err)}
+.hist{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:8px}
+.hist img{width:44px;aspect-ratio:9/16;object-fit:cover;border-radius:6px;background:var(--line)}
+.hist div{flex:1;min-width:0}.hist p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details{margin-top:24px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin:8px 0 0}
+footer{margin-top:24px;color:var(--muted);font-size:.85rem}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:no-preference){button{transition:transform .08s}button:active{transform:translate(2px,2px)}#toast{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><span>tikgrab</span><button id="theme" class="ghost sm" type="button" aria-label="Ganti tema">Tema: otomatis</button></div>
+  <h1>Video TikTok, <span>tanpa watermark</span></h1>
+  <p class="sub">Unduh MP4 HD, audio MP3, atau semua foto dari postingan slideshow. Bisa banyak link sekaligus.</p>
+
+  <div class="box">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="one" aria-selected="true">Satu link</button>
+      <button type="button" role="tab" data-tab="many" aria-selected="false">Banyak link</button>
+      <button type="button" role="tab" data-tab="hist" aria-selected="false">Riwayat</button>
+    </div>
+
+    <section id="p-one" class="pane on">
+      <div class="row">
+        <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="https://www.tiktok.com/@akun/video/..." aria-label="Tautan video TikTok">
+        <button id="paste" class="ghost" type="button">Tempel</button>
+        <button id="go" type="button">Cari video</button>
+      </div>
+      <p id="msg" class="msg" role="status" aria-live="polite"></p>
+      <div id="one" class="res"></div>
+    </section>
+
+    <section id="p-many" class="pane">
+      <textarea id="bulk" placeholder="Satu link TikTok per baris" aria-label="Daftar tautan"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button id="bgo" type="button">Proses semua</button>
+        <button id="bstop" class="ghost" type="button" disabled>Berhenti</button>
+      </div>
+      <p id="bmsg" class="msg" role="status" aria-live="polite"></p>
+      <div id="blist" class="res"></div>
+    </section>
+
+    <section id="p-hist" class="pane">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <span class="small">20 video terakhir, tersimpan di browser ini.</span>
+        <button id="hclear" class="ghost sm" type="button">Hapus riwayat</button>
+      </div>
+      <div id="hlist" class="res"></div>
+    </section>
+  </div>
+
+  <details><summary>Di mana file hasil unduhan?</summary><p>Unduhan lewat server ini, jadi file langsung masuk ke folder unduhan browser. Kalau tidak muncul, cek izin unduhan otomatis di browser.</p></details>
+  <details><summary>Link apa saja yang didukung?</summary><p>Link video dari tiktok.com, vt.tiktok.com, dan vm.tiktok.com, termasuk postingan foto (slideshow). Video privat tidak bisa diunduh.</p></details>
+  <footer>Unduh hanya video milikmu atau yang pembuatnya izinkan. Hormati hak cipta.</footer>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const abs=u=>u&&!/^https?:/.test(u)?"https://www.tikwm.com"+u:u;
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==="class")e.className=v;else if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(n,v)}k.flat().forEach(c=>e.append(c));return e};
+const fmt=n=>new Intl.NumberFormat("id",{notation:"compact"}).format(n||0);
+const dur=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const mb=b=>b?" ("+(b/1048576).toFixed(1)+" MB)":"";
+const TT=/^https?:\/\/([\w-]+\.)?tiktok\.com\//i;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let tt;function toast(t){const b=$("#toast");b.textContent=t;b.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>b.classList.remove("on"),2200)}
+function say(id,t,err){const m=$(id);m.textContent=t||"";m.className="msg"+(err?" err":"")}
+
+/* Tema */
+const modes=["auto","light","dark"],names={auto:"otomatis",light:"terang",dark:"gelap"};
+let mode=store.get("tg_theme","auto");
+function applyTheme(){const r=document.documentElement;mode==="auto"?r.removeAttribute("data-theme"):r.setAttribute("data-theme",mode);$("#theme").textContent="Tema: "+names[mode]}
+$("#theme").onclick=()=>{mode=modes[(modes.indexOf(mode)+1)%3];store.set("tg_theme",mode);applyTheme()};
+applyTheme();
+
+/* Tab */
+function tab(n){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===n));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+n));if(n==="hist")renderHist()}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+
+/* API */
+async function info(link){
+  const r=await fetch("/api/info?url="+encodeURIComponent(link));
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok||!j.data)throw new Error(j.error||"Video tidak ditemukan.");
+  return j.data;
+}
+function save(href,name){
+  const a=el("a",{href:"/api/dl?u="+encodeURIComponent(abs(href))+"&name="+encodeURIComponent(name)});
+  document.body.append(a);a.click();a.remove();
+  toast("Mengunduh: "+name);
+  return Promise.resolve();
+}
+const copy=(t,ok)=>navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast(ok),()=>toast("Gagal menyalin.")):toast("Gagal menyalin.");
+
+/* Kartu hasil */
+function card(d,link){
+  const id=d.id||Date.now(),imgs=d.images||[];
+  const btn=(label,fn,ghost)=>el("button",{type:"button",class:ghost?"ghost":"",onclick:function(){fn(this)}},label);
+  const acts=el("div",{class:"acts"});
+  if(!imgs.length){
+    if(d.hdplay)acts.append(btn("MP4 HD"+mb(d.hd_size),b=>save(d.hdplay,`tiktok-${id}-hd.mp4`,b)));
+    acts.append(btn("MP4"+mb(d.size),b=>save(d.play,`tiktok-${id}.mp4`,b),!!d.hdplay));
+  }
+  if(d.music)acts.append(btn("MP3",b=>save(d.music,`tiktok-${id}.mp3`,b),true));
+  if(d.cover)acts.append(btn("Cover",b=>save(d.cover,`tiktok-${id}-cover.jpg`,b),true));
+  acts.append(btn("Salin caption",()=>copy(d.title||"","Caption disalin."),true));
+  if(link)acts.append(btn("Salin link",()=>copy(link,"Link disalin."),true));
+
+  const stats=el("div",{class:"stats"},[["Tayang",d.play_count],["Suka",d.digg_count],["Komentar",d.comment_count],["Bagikan",d.share_count]].map(([l,v])=>el("div",{},fmt(v),el("small",{},l))));
+  const who=d.author?("@"+(d.author.unique_id||d.author.nickname)):"";
+  const sub=[who,d.duration?dur(d.duration):"",d.region||""].filter(Boolean).join(" · ");
+  const parts=[
+    el("div",{class:"meta"},el("img",{class:"cover",alt:"",src:abs(d.cover||d.origin_cover||"")}),
+      el("div",{},el("p",{class:"title"},d.title||"(tanpa judul)"),el("p",{class:"by"},sub),d.music_info?el("p",{class:"small"},"Musik: "+(d.music_info.title||"")):"")),
+    stats
+  ];
+  if(imgs.length){
+    parts.push(el("p",{class:"small"},imgs.length+" foto. Ketuk foto untuk mengunduh satu per satu."));
+    parts.push(el("div",{class:"grid"},imgs.map((u,i)=>el("button",{type:"button","aria-label":"Unduh foto "+(i+1),onclick:function(){save(u,`tiktok-${id}-${i+1}.jpg`,null)}},el("img",{src:u,alt:"",loading:"lazy"}),el("b",{},i+1)))));
+    acts.prepend(btn("Unduh semua foto",async b=>{b.disabled=true;for(let i=0;i<imgs.length;i++){await save(imgs[i],`tiktok-${id}-${i+1}.jpg`,null);await sleep(400)}b.disabled=false}));
+  }else{
+    parts.push(el("video",{controls:"",playsinline:"",preload:"metadata",src:abs(d.play),poster:abs(d.cover||"")}));
+  }
+  parts.push(acts);
+  return el("article",{class:"vc"},parts);
+}
+
+/* Riwayat */
+function pushHist(d,link){
+  const h=store.get("tg_hist",[]).filter(x=>x.id!==d.id);
+  h.unshift({id:d.id,link,title:d.title||"",by:d.author?d.author.unique_id||d.author.nickname:"",cover:abs(d.cover||""),t:Date.now()});
+  store.set("tg_hist",h.slice(0,20));
+}
+function renderHist(){
+  const h=store.get("tg_hist",[]),box=$("#hlist");box.replaceChildren();
+  if(!h.length){box.append(el("p",{class:"small"},"Belum ada riwayat. Video yang kamu cari akan muncul di sini."));return}
+  h.forEach(x=>box.append(el("div",{class:"hist"},el("img",{src:x.cover,alt:""}),
+    el("div",{},el("p",{style:"font-weight:600"},x.title||"(tanpa judul)"),el("p",{class:"small"},"@"+x.by+" · "+new Date(x.t).toLocaleDateString("id"))),
+    el("button",{class:"sm",type:"button",onclick:()=>{tab("one");$("#url").value=x.link;run()}},"Buka"))));
+}
+$("#hclear").onclick=()=>{store.set("tg_hist",[]);renderHist();toast("Riwayat dihapus.")};
+
+/* Satu link */
+async function run(){
+  const link=$("#url").value.trim(),out=$("#one");out.replaceChildren();
+  if(!TT.test(link)){say("#msg","Masukkan tautan TikTok yang valid.",true);return}
+  $("#go").disabled=true;say("#msg","Mengambil video...");
+  try{const d=await info(link);out.append(card(d,link));pushHist(d,link);say("#msg","Video ditemukan.")}
+  catch(e){say("#msg","Gagal: "+(e.message||"periksa tautan dan koneksi lalu coba lagi."),true)}
+  finally{$("#go").disabled=false}
+}
+$("#go").onclick=run;
+$("#url").addEventListener("keydown",e=>{if(e.key==="Enter")run()});
+$("#paste").onclick=()=>{
+  if(!navigator.clipboard||!navigator.clipboard.readText)return say("#msg","Browser tidak mengizinkan tempel otomatis. Tempel manual.",true);
+  navigator.clipboard.readText().then(t=>{$("#url").value=t.trim();if(TT.test(t.trim()))run()},()=>say("#msg","Izin clipboard ditolak. Tempel manual.",true));
+};
+
+/* Banyak link */
+let stop=false;
+$("#bstop").onclick=()=>{stop=true};
+$("#bgo").onclick=async()=>{
+  const links=[...new Set($("#bulk").value.split(/\s+/).filter(Boolean))];
+  const list=$("#blist");list.replaceChildren();
+  if(!links.length)return say("#bmsg","Isi minimal satu link.",true);
+  stop=false;$("#bgo").disabled=true;$("#bstop").disabled=false;
+  let ok=0;
+  for(let i=0;i<links.length&&!stop;i++){
+    const st=el("span",{class:"st"},"Menunggu"),slot=el("div",{});
+    list.append(el("div",{class:"vc"},el("div",{class:"brow"},el("span",{},(i+1)+". "+links[i]),st),slot));
+    say("#bmsg",`Memproses ${i+1} dari ${links.length}...`);
+    if(!TT.test(links[i])){st.textContent="Link tidak valid";st.className="st er";continue}
+    try{const d=await info(links[i]);slot.append(card(d,links[i]));pushHist(d,links[i]);st.textContent="Selesai";st.className="st ok";ok++}
+    catch(e){st.textContent=e.message||"Gagal";st.className="st er"}
+    await sleep(1200);
+  }
+  say("#bmsg",(stop?"Dihentikan. ":"Selesai. ")+ok+" dari "+links.length+" video berhasil.");
+  $("#bgo").disabled=false;$("#bstop").disabled=true;
+};
+
+/* Buka lewat ?url=... */
+const q=new URLSearchParams(location.search).get("url");
+if(q&&TT.test(q)){$("#url").value=q;run()}
+})();
+</script>
+</body>
+</html>
